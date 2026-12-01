@@ -171,6 +171,7 @@ export default { async fetch(req,env) {
   const body=()=>req.json().catch(()=>({}));
   const need=()=>{if(!session||!session.active)throw Object.assign(Error('Silakan masuk terlebih dahulu.'),{status:401});return session};
   const admin=()=>{const u=need();if(u.role!=='ADMIN')throw Object.assign(Error('Khusus administrator.'),{status:403});return u};
+  if(p==='/api/admin/kirima-test'&&m==='GET'){admin();const whatsapp=await sendKirimaWhatsApp(env,'TES NOTIFIKASI RESERV DTPHP\nJika pesan ini masuk, koneksi Kirima sudah berhasil.');return reply({ok:true,whatsapp})}
   if(p==='/api/push-public-key'&&m==='GET')return reply({publicKey:env.VAPID_PUBLIC_KEY||DEFAULT_VAPID_PUBLIC_KEY});
   if(p==='/api/push-subscriptions'&&m==='POST'){const u=need(),b=await body(),sub=b.subscription;if(!sub||!sub.endpoint||!sub.keys||!sub.keys.p256dh||!sub.keys.auth)throw Error('Informasi perangkat tidak lengkap.');await env.DB.prepare('INSERT INTO push_subscriptions(endpoint,user_id,subscription,created_at) VALUES(?,?,?,?) ON CONFLICT(endpoint) DO UPDATE SET user_id=excluded.user_id,subscription=excluded.subscription').bind(sub.endpoint,u.id,JSON.stringify(sub),Date.now()).run();return reply({ok:true})}
   if(p==='/api/push-subscriptions'&&m==='DELETE'){const u=need(),b=await body();if(b.endpoint)await env.DB.prepare('DELETE FROM push_subscriptions WHERE endpoint=? AND user_id=?').bind(b.endpoint,u.id).run();return reply({ok:true})}
