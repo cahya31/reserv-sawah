@@ -3,6 +3,9 @@ name = "reserv-sawah"
 main = "src/index.js"
 compatibility_date = "2026-11-19"
 
+[vars]
+KIRIMA_CLIENT_ID = "0a3398ee-7fb8-4283-8a65-7e5d2b0caf4a"
+
 [triggers]
 crons = ["* * * * *"]
 
