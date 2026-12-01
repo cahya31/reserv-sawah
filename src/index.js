@@ -14,7 +14,7 @@ async function sendKirimaWhatsApp(env,message){
   return {ok:false,reason:'config_missing'};
  }
  try{
-  const response=await fetch('https://api.kirima.app/api/v1/wa/messages',{method:'POST',headers:{'X-Client-Id':clientId,'X-Client-Secret':clientSecret,'Content-Type':'application/json'},body:JSON.stringify({phone:'6287844414551',message})});
+  const response=await fetch('https://api.kirima.app/api/v1/wa/messages',{method:'POST',headers:{'X-Client-Id':clientId,'X-Client-Secret':clientSecret,'Content-Type':'application/json'},body:JSON.stringify({device_jid:'628174937942:9@s.whatsapp.net',phone:'6287844414551',message})});
   const raw=await response.text();
   let result={};try{result=raw?JSON.parse(raw):{}}catch(e){}
   const ok=response.ok&&result.code==='SUCCESS';
