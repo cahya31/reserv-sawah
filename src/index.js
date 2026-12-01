@@ -11,7 +11,7 @@ async function sendKirimaWhatsApp(env,message){
  const clientId=String(env.KIRIMA_CLIENT_ID||'').trim(),clientSecret=String(env.KIRIMA_CLIENT_SECRET||'').trim();
  if(!clientId||!clientSecret){
   console.error('KIRIMA_CONFIG_MISSING: '+(!clientId?'KIRIMA_CLIENT_ID ':'')+(!clientSecret?'KIRIMA_CLIENT_SECRET':''));
-  return {ok:false,reason:'config_missing'};
+  return {ok:false,reason:'config_missing',missing:[...(!clientId?['KIRIMA_CLIENT_ID']:[]),...(!clientSecret?['KIRIMA_CLIENT_SECRET']:[])]};
  }
  try{
   const response=await fetch('https://api.kirima.app/api/v1/wa/messages',{method:'POST',headers:{'X-Client-Id':clientId,'X-Client-Secret':clientSecret,'Content-Type':'application/json'},body:JSON.stringify({device_jid:'628174937942:9@s.whatsapp.net',phone:'6287844414551',message})});
