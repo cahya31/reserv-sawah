@@ -1,43 +1,42 @@
 # RESERV SAWAH 🌾
 
-Aplikasi reservasi ruang rapat tema persawahan. Proyek baru, terpisah dari repositori lama.
+Aplikasi reservasi ruang rapat berbasis Cloudflare Workers dan D1.
 
 ## Fitur
 - Login admin dan pengguna memakai kode akses.
-- Admin mengelola pengguna, kode akses, ruang rapat, dan persetujuan reservasi.
-- Pengguna membuat reservasi dan melihat riwayatnya.
-- Pemeriksaan bentrok jadwal ruang dan waktu.
-- Penyimpanan permanen Cloudflare D1.
+- Admin mengelola pengguna, kode akses, ruang rapat, dan reservasi.
+- Pengguna membuat reservasi dan melihat riwayat.
+- Pemeriksaan bentrok jadwal.
+- Penyimpanan permanen di Cloudflare D1.
 - Tampilan responsif desktop dan ponsel.
 
-## Deploy tanpa Node.js di komputer
+## Deploy ke Cloudflare
 
-### 1. Buat database D1
-Di Cloudflare Dashboard buka **Storage & databases → D1 SQL Database → Create**.
-- Nama database: `reserv-sawah-db`
-- Setelah dibuat, salin **Database ID**.
+Repository: https://github.com/cfhdigitalind/reserv-sawah
 
-### 2. Pasang tabel awal
-Buka database `reserv-sawah-db` → **Console**. Salin seluruh isi file [schema.sql](schema.sql), tempel ke Console, lalu klik **Execute**. Ini membuat akun awal dan dua ruang rapat.
+1. Di Cloudflare Dashboard buka **Workers & Pages → Create → Import a repository**.
+2. Hubungkan GitHub dan pilih **cfhdigitalind/reserv-sawah**.
+3. Gunakan root directory kosong (root repo).
+4. Build command biarkan kosong.
+5. Deploy command: `npx wrangler deploy`.
+6. Pastikan database D1 bernama `reserv-sawah-db` tersedia di akun Cloudflare yang sama dengan Worker. Binding di `wrangler.toml` memakai nama `DB` dan database ID yang sudah tercantum di file tersebut.
+7. Jika database itu belum ada di akun Cloudflare Anda, buat D1 bernama `reserv-sawah-db`, salin ID-nya, lalu ubah `database_id` di `wrangler.toml` agar cocok. Jalankan isi `schema.sql` satu kali di D1 Console sebelum deployment digunakan.
+8. Deploy. Setiap commit ke branch `main` akan memicu deploy otomatis jika build integration aktif.
 
-### 3. Hubungkan Worker ke GitHub
-Di Cloudflare Dashboard buka **Workers & Pages → Create → Workers → Import a repository**, pilih repo **cahya31/reserv-sawah**.
-- Build command: kosongkan / default.
-- Deploy command: `npx wrangler deploy`.
-- Pastikan root directory kosong (root repo).
+## Perhatian login
+Aplikasi menjalankan seed/migrasi akun pada startup pertama. Kode akses awal yang ditetapkan migrasi di `src/index.js` adalah:
+- Admin: `03`
+- Sekretariat: `04`
+- Tanaman Pangan: `05`
+- Hortikultura: `06`
+- Perkebunan: `07`
+- PSPF: `08`
+- Kepala Dinas / Sekretaris: `01`
 
-### 4. Isi Database ID
-Sebelum deploy pertama, buka file [wrangler.toml](wrangler.toml) di GitHub, klik Edit (ikon pensil), ganti teks `GANTI_DATABASE_ID_D1` dengan Database ID dari langkah 1, lalu Commit changes.
+**Segera ganti kode akses admin menjadi kode yang kuat dan unik setelah berhasil masuk.** Jangan gunakan kode contoh untuk produksi.
 
-Cloudflare akan otomatis menjalankan deployment dari repositori. Setiap perubahan di branch `main` akan memicu deploy ulang.
-
-## Login awal
-- Admin: `123456`
-- Pengguna demo: `0002`
-
-Segera ubah kode admin setelah login dan jangan membagikan kode admin.
-
-## Penting
-- Aplikasi berjalan sebagai **Cloudflare Worker + D1**, bukan Pages static-only.
-- Jangan memasukkan API token Cloudflare ke repositori.
-- Gambar hero berasal dari Unsplash; fungsi reservasi tidak bergantung pada gambar tersebut.
+## Keamanan
+- Jangan memasukkan Cloudflare API token atau secret ke repository.
+- Secret integrasi (misalnya `KIRIMA_CLIENT_SECRET` dan `VAPID_PRIVATE_KEY`) harus diatur melalui **Worker Settings → Variables and Secrets** sebagai secret, bukan di Git.
+- Database D1 terpisah dari repository GitHub; transfer repo tidak memindahkan data D1.
+- Gambar hero menggunakan Unsplash; fungsi reservasi tidak bergantung pada gambar tersebut.
