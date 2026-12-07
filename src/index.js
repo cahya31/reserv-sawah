@@ -199,6 +199,8 @@ export default { async fetch(req,env) {
    env.DB.prepare("INSERT INTO app_migrations(name,applied_at) VALUES('seed-kepala-sekretaris-code-01-v1',?)").bind(Date.now())
   ]);
  }
+ // Pastikan kode login admin tetap sinkron meskipun migrasi seed pernah tercatat sebelumnya.
+ await env.DB.prepare("UPDATE users SET name='admin',access_code='03',role='ADMIN',active=1 WHERE id='admin-awal'").run();
  await env.DB.prepare('CREATE TABLE IF NOT EXISTS push_subscriptions (endpoint TEXT PRIMARY KEY, user_id TEXT NOT NULL, subscription TEXT NOT NULL, created_at INTEGER NOT NULL)').run();
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS closed_dates (date TEXT PRIMARY KEY, reason TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL)").run();const rejectionMigration=await env.DB.prepare("SELECT name FROM app_migrations WHERE name='reservation-rejection-reason-v1'").first();
  if(!rejectionMigration){try{await env.DB.prepare('ALTER TABLE reservations ADD COLUMN rejection_reason TEXT').run()}catch(e){}await env.DB.prepare("INSERT OR IGNORE INTO app_migrations(name,applied_at) VALUES('reservation-rejection-reason-v1',?)").bind(Date.now()).run()}
