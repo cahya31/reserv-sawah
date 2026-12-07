@@ -1,4 +1,3 @@
-
 const DEFAULT_VAPID_PUBLIC_KEY = 'BPBtQiNYcM-fxkUAQiFsQxSx2bVy_aoXUoKx47BqvNtmDPf3DV48_PTzBVN2SUSGbwtnsAFCE3kzXQQgVpviTWs';
 const b64u = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');
 const unb64u = value => Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-value.length%4)%4)),c=>c.charCodeAt(0));
