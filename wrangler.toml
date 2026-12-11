@@ -13,3 +13,4 @@ crons = ["* * * * *"]
 binding = "DB"
 database_name = "reserv-sawah-db"
 database_id = "cf6c184a-82ac-4b57-a7a8-91ee35805619"
+# Retry deployment with the corrected D1 database binding.
