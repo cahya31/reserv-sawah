@@ -352,4 +352,4 @@ export default { async fetch(req,env) {
   await env.DB.prepare("UPDATE reservations SET status='APPROVED' WHERE status='PENDING' AND date=? AND start_time<=?").bind(date,time).run();
   for(const item of due.results)await sendPushToUser(env,item.user_id,{title:"Reservasi Disetujui",body:"Reservasi "+(item.title||"Anda")+" tanggal "+item.date+" otomatis disetujui karena waktu rapat telah dimulai.",url:"/",tag:"auto-approved-"+item.id});
  }
-} .site-video-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#102d1d}.site-video-bg iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-width:177.78vh;min-height:100vh;transform:translate(-50%,-50%);border:0;pointer-events:none}.site-video-bg>div{position:absolute;inset:0;background:rgba(8,35,21,.58)}body{background:transparent!important};
+}
