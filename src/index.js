@@ -98,6 +98,70 @@ tr:last-child td{border-bottom:0}
 .public-room-calendar,.public-calendar{border-color:#ffffff42}
 @media(max-width:700px){.hero-premium{padding:28px 20px;min-height:220px}.hero-premium .hero-logo{width:82px;height:82px;flex-basis:82px;border-radius:19px}.portal-option{padding:18px;border-radius:16px}.panel{padding:17px}.wrap{padding:0 13px}}
 @media(prefers-reduced-motion:reduce){.room,.btn,.tab,.portal-option{transition:none!important}}
+
+/* RESERV DTPHP — refined forest & champagne finish */
+:root{
+ --g:#173b30;--g2:#315f4d;--cream:#f5f4ec;--ink:#1c3028;
+ --muted:#78877e;--line:#e4e5d9;--gold:#c8a96b;--gold-soft:#f2ead8;
+}
+body{
+ background:
+  radial-gradient(ellipse at 15% 0%,rgba(200,169,107,.17),transparent 38%),
+  linear-gradient(135deg,rgba(9,31,24,.78),rgba(19,54,41,.66)),
+  url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=90') center/cover fixed;
+ color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ letter-spacing:.005em;
+}
+.hero{
+ background:linear-gradient(105deg,rgba(10,35,27,.96),rgba(24,66,49,.82) 58%,rgba(41,75,54,.58)),
+ url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85') center/cover;
+ border-bottom:1px solid rgba(220,195,142,.35);
+}
+.brand,.eyebrow{color:#d8bd83}
+.hero h1{letter-spacing:-.035em;text-shadow:0 3px 18px #071b14aa}
+.wrap{max-width:1180px}
+.panel,.card,.stat,.booking-calendar{
+ border-color:rgba(200,169,107,.22);
+ box-shadow:0 14px 42px rgba(10,35,26,.09);
+}
+.panel{border-radius:20px}
+.login-visual{
+ background:linear-gradient(150deg,rgba(13,43,33,.97),rgba(31,72,53,.94));
+ border:1px solid rgba(220,195,142,.38);
+ box-shadow:0 26px 70px rgba(4,20,13,.32);
+}
+.btn{
+ background:linear-gradient(135deg,#214d3b,#15392c);
+ border:1px solid rgba(200,169,107,.32);
+ box-shadow:0 5px 14px rgba(16,52,37,.14);
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(16,52,37,.2);filter:brightness(1.06)}
+.btn.light,.tab{background:#f0f1e8;color:#294b3b;border:1px solid #e0e1d3}
+.tab.active{background:linear-gradient(135deg,#214d3b,#15392c);color:#fff;border-color:#b99b61}
+input,select,textarea{
+ border-color:#dedfd2;background:#fcfcf8;color:#24382e;
+ transition:border-color .18s ease,box-shadow .18s ease;
+}
+input:focus,select:focus,textarea:focus{
+ outline:none;border-color:#b99b61;box-shadow:0 0 0 3px rgba(200,169,107,.16);
+}
+.stat{background:linear-gradient(145deg,#f7f7ef,#eef2e8);border-radius:15px}
+.stat strong{color:#214d3b}
+.calendar-day.selected{outline-color:#c8a96b}
+.public-room-calendar,.public-schedule-item{
+ border-color:rgba(220,195,142,.3);
+}
+.public-room-calendar{background:rgba(255,255,255,.09)}
+@media(max-width:760px){
+ .hero{padding-top:28px;padding-bottom:28px}
+ .panel{padding:17px}
+ .login-visual{border-radius:22px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .panel,.login-visual{animation:softRise .55s ease both}
+ @keyframes softRise{from{opacity:.75;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+}
 </style></head><body><header class="hero hero-premium"><div class="hero-inner"><img class="hero-logo" src="https://cdn.phototourl.com/anon/2026-11-19-0ec35848-edf5-48d9-bfcf-0bc8997706a6.jpg" alt="Logo DTPHP"><div class="hero-copy"><span class="hero-kicker">PORTAL LAYANAN INTERNAL</span><h1>DTPHP</h1><span class="hero-rule"></span><p>Sistem Informasi &amp; Reservasi Ruang Rapat</p><span class="hero-note">TERTIB JADWAL · MUDAH BERKOORDINASI · LEBIH EFEKTIF</span></div><span class="hero-tag">RUANG RAPAT DIGITAL</span></div></header><main class="wrap">
 <section id="portalMenu" class="portal-menu"><div class="portal-intro"><span class="portal-kicker">PORTAL LAYANAN INTERNAL</span><h2>Selamat Datang di DTPHP</h2><p>Silakan pilih layanan yang ingin Anda buka.</p></div><div class="portal-options"><button type="button" class="portal-option" id="openReservation"><span class="portal-icon">▣</span><strong>Reservasi Ruangan</strong><small>Masuk untuk memesan ruang rapat.</small><span class="portal-arrow">PILIH LAYANAN →</span></button><a class="portal-option" href="/monitor"><span class="portal-icon">▥</span><strong>Monitoring Ruangan</strong><small>Lihat jadwal dan ruangan yang sedang digunakan.</small><span class="portal-arrow">LIHAT MONITORING →</span></a><a class="portal-option" href="https://wa.me/6287844414551?text=Halo%20Admin%20Cahya%20Koswara" target="_blank" rel="noopener noreferrer"><span class="portal-icon" aria-hidden="true">☏</span><strong>Pusat Bantuan</strong><small>Hubungi admin melalui WhatsApp jika membutuhkan bantuan.</small><span class="portal-arrow">HUBUNGI ADMIN →</span></a><button type="button" class="portal-option" id="openAbout"><span class="portal-icon">ⓘ</span><strong>Tentang DTPHP</strong><small>Informasi singkat layanan dan aplikasi.</small><span class="portal-arrow">SELENGKAPNYA →</span></button></div></section><button type="button" id="portalBack" class="portal-back hide">← Kembali ke Menu Utama</button><section id="aboutPanel" class="panel about-panel hide"><div class="eyebrow">PORTAL LAYANAN INTERNAL</div><h2 class="h2">Tentang DTPHP</h2><p class="muted">RESERV DTPHP merupakan layanan digital untuk membantu pengaturan jadwal penggunaan ruang rapat, memantau ketersediaan ruangan, dan memudahkan koordinasi antarbidang.</p><p class="muted">Gunakan menu Reservasi Ruangan untuk mengajukan pemakaian ruang rapat, atau Monitoring dan Informasi Ruangan untuk melihat jadwal penggunaan.</p></section><div id="loginLayout" class="login-layout hide"><div class="login-column"><section id="login" class="panel login"><div class="eyebrow">DTPHP · RESERVASI RUANG RAPAT</div><h2 class="h2">Selamat datang</h2><p class="muted">Silakan masuk menggunakan kode akses bidang Anda.</p><form id="loginForm"><label>Kode akses</label><input id="code" type="text" inputmode="text" maxlength="32" required placeholder="Masukkan kode akses (huruf dan angka)" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" style="width:100%;margin-top:18px">Masuk ke Aplikasi</button></form><div id="loginMsg"></div></section></div><aside class="login-visual public-room-screen"><div class="live-head"><span class="live-dot"></span><span>LAYAR 1 · INFORMASI RUANGAN</span></div><h2 id="publicRoomTitle0">Ruangan 1</h2><p class="live-subtitle">Jadwal penggunaan dan reservasi ruangan ini.</p><div id="publicSchedule0" class="public-schedule"><p class="schedule-empty">Memuat informasi ruangan...</p></div><div class="live-foot">Diperbarui otomatis setiap 2 detik</div></aside><aside class="login-visual public-room-screen"><div class="live-head"><span class="live-dot"></span><span>LAYAR 2 · INFORMASI RUANGAN</span></div><h2 id="publicRoomTitle1">Ruangan 2</h2><p class="live-subtitle">Jadwal penggunaan dan reservasi ruangan ini.</p><div id="publicSchedule1" class="public-schedule"><p class="schedule-empty">Memuat informasi ruangan...</p></div><div class="live-foot">Diperbarui otomatis setiap 2 detik</div></aside><div id="publicCalendarPair" class="public-calendar-pair"><aside class="login-visual public-calendar-card"><div class="live-head"><span class="live-dot"></span><span>KALENDER RUANGAN 1</span></div><h2 id="publicCalendarTitle0">Kalender Ruangan 1</h2><p class="live-subtitle">Kalender reservasi ruangan ini.</p><div id="publicCalendar0" class="public-room-calendar"></div></aside><aside class="login-visual public-calendar-card"><div class="live-head"><span class="live-dot"></span><span>KALENDER RUANGAN 2</span></div><h2 id="publicCalendarTitle1">Kalender Ruangan 2</h2><p class="live-subtitle">Kalender reservasi ruangan ini.</p><div id="publicCalendar1" class="public-room-calendar"></div></aside></div></div>
 <section id="app" class="hide"><div class="top"><div><div class="eyebrow">Panel reservasi</div><h2 id="welcome" class="h2"></h2><span id="role" class="muted"></span></div><div class="row"><button id="enablePush" class="btn light" type="button">🔔 Aktifkan Notifikasi</button><button id="logout" class="btn light">Keluar</button></div></div><div id="stats" class="grid"></div><nav id="tabs" class="tabs"></nav><div id="view"></div></section></main><div class="footer" style="color:#ffffff;font-size:14px;font-weight:700;font-style:italic;letter-spacing:.6px;text-shadow:0 2px 5px rgba(0,0,0,.9);opacity:1;text-align:center;padding:16px 10px">© 2026 CFH_DIGITAL.IND</div>
